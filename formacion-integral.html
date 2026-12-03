@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formación Integral · Instructores</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:oklch(.985 .006 140);--fg:oklch(.22 .04 155);--primary:oklch(.45 .13 150);--muted:oklch(.5 .03 155);--accent:oklch(.88 .17 125);--accent-fg:oklch(.25 .06 150);--brand:oklch(.28 .07 155);--brand-fg:oklch(.96 .03 130);--border:oklch(.9 .02 140);--sec:oklch(.95 .03 140)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+h1,h2,.d{font-family:"Space Grotesk",sans-serif}
+.hidden{display:none!important}
+.logo{display:inline-flex;align-items:center;gap:.5rem;font-family:"Space Grotesk";font-weight:600;font-size:1.1rem}
+.logo b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.5rem;background:var(--accent);color:var(--accent-fg)}
+.auth{display:grid;min-height:100vh;grid-template-columns:1fr 1fr}
+.side{background:var(--brand);color:var(--brand-fg);padding:2.5rem;display:flex;flex-direction:column;justify-content:space-between}
+.side h2{font-size:2.5rem;margin:0}.side p{opacity:.8;max-width:28rem}
+.form{display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.form>div{width:100%;max-width:22rem}
+label{display:block;font-size:.875rem;font-weight:500;margin:1rem 0 .4rem}
+input{width:100%;padding:.6rem .75rem;border:1px solid var(--border);border-radius:.6rem;font:inherit;background:#fff}
+button{font:inherit;cursor:pointer;border:0;border-radius:.6rem;padding:.6rem 1rem;font-weight:500}
+.btn{background:var(--primary);color:#fff;width:100%;margin-top:1.25rem}
+.err{color:#c0392b;font-size:.875rem;min-height:1.2rem;margin-top:.75rem}
+header{background:var(--brand);color:var(--brand-fg)}
+.wrap{max-width:72rem;margin:0 auto;padding:1rem 1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+nav button{background:transparent;color:inherit;opacity:.8}nav button.on{background:var(--accent);color:var(--accent-fg);opacity:1}
+.out{background:var(--sec);color:var(--fg)}
+main{max-width:72rem;margin:0 auto;padding:2.5rem 1.5rem}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--primary);margin:0}
+main h1{font-size:2.25rem;margin:.5rem 0}.sub{color:var(--muted);margin:0 0 2rem}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:.75rem;overflow:hidden}
+th,td{text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--border);font-size:.9rem}th{color:var(--muted);font-weight:500}
+.badge{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--primary);color:#fff}.badge.s{background:var(--sec);color:var(--fg)}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr))}
+.card{background:#fff;border:1px solid var(--border);border-radius:1rem;padding:1.25rem}
+.card h2{margin:.25rem 0}.row{display:flex;justify-content:space-between;gap:.5rem;font-size:.875rem;margin-top:.3rem}.row span:first-child{color:var(--muted)}
+.av{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--sec);font-family:"Space Grotesk";font-weight:700;margin-right:.75rem}
+.pill{background:var(--accent);color:var(--accent-fg);border-radius:999px;padding:.2rem .7rem;font-size:.75rem;font-weight:600}
+.big{font-family:"Space Grotesk";font-size:1.6rem;font-weight:700}
+@media(max-width:800px){.auth{grid-template-columns:1fr}.side{display:none}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<section id="login" class="auth">
+  <aside class="side"><span class="logo"><b>FI</b>Formación Integral</span>
+    <div><h2>Bienvenido, instructor.</h2><p>Accede a los grupos, programas y equipo del programa Análisis y Desarrollo de Software.</p></div>
+    <small style="opacity:.6">Formación profesional integral</small></aside>
+  <div class="form"><div>
+    <h1 style="font-size:2rem;margin:0">Iniciar sesión</h1>
+    <p class="sub" style="margin:.5rem 0 0">Usa tu cuenta de instructor.</p>
+    <form id="f"><label for="e">Correo</label><input id="e" type="email" required>
+      <label for="p">Contraseña</label><input id="p" type="password" required>
+      <button class="btn" type="submit">Ingresar</button><div class="err" id="err"></div></form>
+    <p class="sub" style="font-size:.875rem">¿No tienes cuenta? Solicítala al administrador de la plataforma.</p>
+  </div></div>
+</section>
+<section id="app" class="hidden">
+  <header><div class="wrap"><span class="logo"><b>FI</b>Formación Integral</span>
+    <nav><button data-v="grupos" class="on">Grupos</button><button data-v="programas">Programas</button><button data-v="instructores">Instructores</button></nav>
+    <div><span id="who" style="opacity:.7;font-size:.875rem;margin-right:.75rem"></span><button class="out" id="out">Cerrar sesión</button></div></div></header>
+  <main><p class="eyebrow">Análisis y Desarrollo de Software</p><h1 id="t"></h1><p class="sub" id="s"></p><div id="c"></div></main>
+</section>
+<script>
+const sb = supabase.createClient("https://oexiwpdungtzvvluuwrr.supabase.co","sb_publishable_PZz1YbTYBffwfiqIAi4SKg_6rdZdf2Y");
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let view="grupos";
+async function show(){
+  const {data:{session}}=await sb.auth.getSession();
+  $("login").classList.toggle("hidden",!!session);$("app").classList.toggle("hidden",!session);
+  if(session){$("who").textContent=session.user.email;render();}
+}
+async function render(){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===view));
+  $("c").innerHTML="<p class='sub'>Cargando…</p>";
+  if(view==="grupos"){
+    const {data,error}=await sb.from("grupos").select("*, programas(nombre), instructores(nombre)").order("ficha",{ascending:false});
+    if(error) return fail();
+    $("t").textContent="Grupos";$("s").textContent=data.length+" fichas registradas";
+    $("c").innerHTML=`<table><thead><tr><th>Ficha</th><th>Programa</th><th>Instructor líder</th><th>Jornada</th><th>Inicio – Fin</th><th>Aprendices</th><th>Estado</th></tr></thead><tbody>${data.map(g=>`<tr><td class="d"><b>${esc(g.ficha)}</b></td><td>${esc(g.programas?.nombre)}</td><td>${esc(g.instructores?.nombre)}</td><td>${esc(g.jornada)}</td><td style="white-space:nowrap;color:var(--muted)">${esc(g.fecha_inicio)} – ${esc(g.fecha_fin)}</td><td>${esc(g.aprendices)}</td><td><span class="badge ${g.estado==="En formación"?"":"s"}">${esc(g.estado)}</span></td></tr>`).join("")}</tbody></table>`;
+  } else if(view==="programas"){
+    const {data,error}=await sb.from("programas").select("*, instructores(count), grupos(count)").order("nombre");
+    if(error) return fail();
+    $("t").textContent="Programas de formación";$("s").textContent="Programas activos en la plataforma";
+    $("c").innerHTML=`<div class="grid">${data.map(p=>`<article class="card"><div style="display:flex;justify-content:space-between;gap:1rem"><div><small style="color:var(--muted)">Código ${esc(p.codigo)} · Versión ${esc(p.version)}</small><h2>${esc(p.nombre)}</h2></div><span><span class="pill">${esc(p.nivel)}</span></span></div>
+      <div class="row"><span>Duración</span><span>${esc(p.duracion_meses)} meses</span></div><div class="row"><span>Modalidad</span><span>${esc(p.modalidad)}</span></div>
+      <div class="row"><span>Instructores</span><span class="big">${p.instructores[0]?.count??0}</span></div><div class="row"><span>Grupos</span><span class="big">${p.grupos[0]?.count??0}</span></div></article>`).join("")}</div>`;
+  } else {
+    const {data,error}=await sb.from("instructores").select("*, programas(nombre)").order("nombre");
+    if(error) return fail();
+    $("t").textContent="Instructores vinculados";$("s").textContent=data.length+" instructores en el programa";
+    $("c").innerHTML=`<div class="grid">${data.map(i=>`<article class="card"><div style="display:flex;align-items:center"><span class="av">${esc(i.nombre.split(" ").slice(0,2).map(w=>w[0]).join(""))}</span><div><b>${esc(i.nombre)}</b><div style="color:var(--muted);font-size:.875rem">${esc(i.especialidad)}</div></div></div>
+      <div class="row"><span>Correo</span><span>${esc(i.correo)}</span></div><div class="row"><span>Documento</span><span>${esc(i.documento)}</span></div><div class="row"><span>Vinculación</span><span>${esc(i.tipo_vinculacion)}</span></div></article>`).join("")}</div>`;
+  }
+}
+function fail(){$("c").innerHTML="<p class='err'>No se pudo cargar la información.</p>";}
+$("f").onsubmit=async e=>{e.preventDefault();$("err").textContent="";
+  const {error}=await sb.auth.signInWithPassword({email:$("e").value,password:$("p").value});
+  if(error){$("err").textContent="Correo o contraseña incorrectos";return;} show();};
+$("out").onclick=async()=>{await sb.auth.signOut();show();};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{view=b.dataset.v;render();});
+show();
+</script>
+</body>
+</html>
